@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidTravel</string>
+
+    <string name="tab_my_phone">Мой телефон</string>
+    <string name="tab_search">Другие телефоны</string>
+    <string name="tab_verify">Проверка файла</string>
+
+    <!-- Home -->
+    <string name="home_title">Этот телефон</string>
+    <string name="home_loading">Читаю данные устройства…</string>
+    <string name="home_load_error">Не удалось загрузить каталог: %s</string>
+    <string name="label_codename">Кодовое имя</string>
+    <string name="label_model">Номер модели</string>
+    <string name="label_android">Android</string>
+    <string name="label_patch">Патч безопасности</string>
+    <string name="label_system">Система</string>
+    <string name="label_build">Сборка</string>
+    <string name="label_soc">Чипсет</string>
+    <string name="label_bootloader">Загрузчик</string>
+    <string name="label_slots">A/B-слоты</string>
+    <string name="label_kernel">Ядро</string>
+    <string name="value_unknown">неизвестно</string>
+    <string name="value_slot_yes">да (активный слот %s)</string>
+    <string name="value_slot_no">нет</string>
+    <string name="system_plain">Чистый Android (AOSP / Pixel) или оболочка не распознана</string>
+    <string name="system_custom_suffix">%s (кастомная прошивка)</string>
+    <string name="bootloader_locked">Заблокирован</string>
+    <string name="bootloader_locked_custom">Заблокирован (свой ключ)</string>
+    <string name="bootloader_unlocked">Разблокирован</string>
+    <string name="bootloader_unknown">Неизвестно</string>
+    <string name="bootloader_locked_hint">Для установки другой системы нужен разблокированный загрузчик. Разблокировка стирает все данные и может лишить гарантии. У некоторых телефонов (привязанных к оператору, часть моделей Huawei и Honor) её вообще нельзя выполнить.</string>
+    <string name="btn_find_roms">Найти прошивки для этого телефона</string>
+    <string name="btn_copy_info">Скопировать данные устройства</string>
+    <string name="copied">Скопировано</string>
+    <string name="online_title">Проверять онлайн</string>
+    <string name="online_desc">Отправляет на серверы проектов только кодовое имя устройства. Выключите, чтобы использовать только встроенные данные.</string>
+    <string name="about_footer">DroidTravel %1$s · GPL-3.0 · автор Dr.Red</string>
+
+    <!-- Search -->
+    <string name="search_title">Прошивки для других телефонов</string>
+    <string name="search_hint">Название, кодовое имя или номер модели</string>
+    <string name="search_help">Например: Pixel 8, shiba, SM-G973F</string>
+    <string name="search_none">Во встроенном списке ничего не найдено.</string>
+    <string name="search_use_codename">Всё равно проверить кодовое имя «%s»</string>
+
+    <!-- Results -->
+    <string name="results_title">Прошивки для %s</string>
+    <string name="results_back">Назад</string>
+    <string name="results_loading">Опрашиваю проекты…</string>
+    <string name="results_disclaimer">DroidTravel сверяет телефон с открытыми данными проектов. Приложение ничего не прошивает и не даёт гарантий. Всегда следуйте официальной инструкции для вашей точной модели.</string>
+    <string name="matched_as">Найдено как: %1$s (%2$s)</string>
+    <string name="list_verified">Список устройств проекта проверен: %s</string>
+    <string name="install_method">Способ установки (по вики LineageOS): %s</string>
+    <string name="builds_title">Последние сборки</string>
+    <string name="build_sha">SHA-256: %s</string>
+    <string name="btn_copy_sha">Копировать SHA-256</string>
+    <string name="sha_missing">Сервер не опубликовал контрольную сумму для этой сборки</string>
+    <string name="requirements_title">Понадобится</string>
+    <string name="req_unlocked_bootloader">Разблокированный загрузчик</string>
+    <string name="req_backup_data">Полная резервная копия (установка стирает данные)</string>
+    <string name="req_computer_with_usb">Компьютер и USB-кабель</string>
+    <string name="req_stock_firmware_first">Предварительно установленная определённая версия официальной прошивки (см. инструкцию)</string>
+    <string name="btn_install_guide">Инструкция для вашего телефона</string>
+    <string name="btn_downloads">Официальная загрузка</string>
+    <string name="btn_device_page">Страница устройства</string>
+
+    <string name="verdict_compatible">Совместимо</string>
+    <string name="verdict_probable">Вероятно совместимо</string>
+    <string name="verdict_unverified">Не подтверждено</string>
+    <string name="verdict_not_supported">Не поддерживается</string>
+    <string name="verdict_error">Не удалось проверить</string>
+
+    <string name="reason_codename_match">Кодовое имя совпадает точно</string>
+    <string name="reason_alternate">Найдено только по другому системному имени. Перепроверьте свою точную модель</string>
+    <string name="reason_by_model">Ваше кодовое имя отличается; телефон найден по точному номеру модели. Убедитесь, что ваш вариант указан на странице устройства</string>
+    <string name="reason_model_listed">Ваш номер модели указан в списке проекта</string>
+    <string name="reason_model_not_listed">Вашего номера модели НЕТ в списке проекта. Это может быть другой аппаратный вариант</string>
+    <string name="reason_builds">Сервер вернул актуальные сборки для этого устройства</string>
+    <string name="reason_in_list">Устройство есть в официальном списке проекта</string>
+    <string name="reason_wiki_only">Известно только из встроенных данных вики LineageOS</string>
+    <string name="reason_doc_page">Страница документации есть, но это не доказывает наличие актуальных сборок. Прочитайте статус на ней</string>
+    <string name="reason_no_builds">Сейчас нет сборок для скачивания (устройство может не поддерживаться)</string>
+    <string name="reason_outdated">Последняя официальная ветка сильно отстаёт от текущей. Ожидайте старую версию Android</string>
+    <string name="reason_network">Не удалось связаться с сервером проекта; результат получен из локальных данных</string>
+    <string name="reason_not_found">Проект не поддерживает это устройство</string>
+
+    <string name="safety_title">Прежде чем что-то прошивать</string>
+    <string name="safety_1">Сделайте полную резервную копию: установка новой системы стирает все данные.</string>
+    <string name="safety_2">Зарядите телефон минимум на 80 процентов.</string>
+    <string name="safety_3">Пользуйтесь только официальной инструкцией и загрузками по ссылкам отсюда, для вашей точной модели и варианта.</string>
+    <string name="safety_4">Проверяйте SHA-256 каждого файла перед прошивкой (вкладка «Проверка файла»).</string>
+    <string name="safety_5">Прошивка может «окирпичить» телефон и лишить гарантии. Банковские и некоторые другие приложения могут не работать на кастомных системах.</string>
+
+    <!-- Verify -->
+    <string name="verify_title">Проверка скачанного файла</string>
+    <string name="verify_desc">Вычислите SHA-256 файла прошивки и сравните его с контрольной суммой, которую публикует проект. Всё происходит на вашем телефоне.</string>
+    <string name="verify_expected">Ожидаемый SHA-256 (вставьте хэш или строку из файла .sha256)</string>
+    <string name="verify_pick">Выбрать файл</string>
+    <string name="verify_file">Файл: %s</string>
+    <string name="verify_computing">Вычисляю…</string>
+    <string name="verify_result">SHA-256 файла</string>
+    <string name="verify_match">Совпадает. Файл не повреждён.</string>
+    <string name="verify_mismatch">НЕ СОВПАДАЕТ. Не прошивайте этот файл. Скачайте его заново с официального источника.</string>
+    <string name="verify_bad_expected">Это не похоже на SHA-256 (64 шестнадцатеричных символа).</string>
+    <string name="verify_read_error">Не удалось прочитать файл.</string>
+    <string name="verify_enter_expected">Вставьте ожидаемый хэш выше, чтобы сравнить.</string>
+</resources>

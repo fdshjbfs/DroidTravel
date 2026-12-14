@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidTravel</string>
+
+    <string name="tab_my_phone">My phone</string>
+    <string name="tab_search">Other phones</string>
+    <string name="tab_verify">Verify file</string>
+
+    <!-- Home -->
+    <string name="home_title">This phone</string>
+    <string name="home_loading">Reading device info…</string>
+    <string name="home_load_error">Could not load the catalog: %s</string>
+    <string name="label_codename">Codename</string>
+    <string name="label_model">Model number</string>
+    <string name="label_android">Android</string>
+    <string name="label_patch">Security patch</string>
+    <string name="label_system">System</string>
+    <string name="label_build">Build</string>
+    <string name="label_soc">Chipset</string>
+    <string name="label_bootloader">Bootloader</string>
+    <string name="label_slots">A/B slots</string>
+    <string name="label_kernel">Kernel</string>
+    <string name="value_unknown">unknown</string>
+    <string name="value_slot_yes">yes (active slot %s)</string>
+    <string name="value_slot_no">no</string>
+    <string name="system_plain">Plain Android (AOSP / Pixel) or not recognized</string>
+    <string name="system_custom_suffix">%s (custom ROM)</string>
+    <string name="bootloader_locked">Locked</string>
+    <string name="bootloader_locked_custom">Locked (custom key)</string>
+    <string name="bootloader_unlocked">Unlocked</string>
+    <string name="bootloader_unknown">Unknown</string>
+    <string name="bootloader_locked_hint">Installing another system needs an unlocked bootloader. Unlocking erases all data and may void the warranty. Some phones (carrier-locked ones, some Huawei and Honor models) cannot be unlocked at all.</string>
+    <string name="btn_find_roms">Find firmware for this phone</string>
+    <string name="btn_copy_info">Copy device info</string>
+    <string name="copied">Copied</string>
+    <string name="online_title">Check online</string>
+    <string name="online_desc">Sends only your device’s codename to the ROM projects’ servers. Turn off to use the built-in data only.</string>
+    <string name="about_footer">DroidTravel %1$s · GPL-3.0 · by Dr.Red</string>
+
+    <!-- Search -->
+    <string name="search_title">Firmware for other phones</string>
+    <string name="search_hint">Name, codename or model number</string>
+    <string name="search_help">For example: Pixel 8, shiba, SM-G973F</string>
+    <string name="search_none">Nothing found in the built-in list.</string>
+    <string name="search_use_codename">Check codename “%s” anyway</string>
+
+    <!-- Results -->
+    <string name="results_title">Firmware for %s</string>
+    <string name="results_back">Back</string>
+    <string name="results_loading">Asking the projects…</string>
+    <string name="results_disclaimer">DroidTravel compares your phone with the projects’ public data. It never flashes anything and is not a guarantee. Always follow the official install guide for your exact model.</string>
+    <string name="matched_as">Matched as: %1$s (%2$s)</string>
+    <string name="list_verified">Project’s device list verified on %s</string>
+    <string name="install_method">Install method (per LineageOS wiki): %s</string>
+    <string name="builds_title">Latest builds</string>
+    <string name="build_sha">SHA-256: %s</string>
+    <string name="btn_copy_sha">Copy SHA-256</string>
+    <string name="sha_missing">The server did not publish a checksum for this build</string>
+    <string name="requirements_title">You will need</string>
+    <string name="req_unlocked_bootloader">An unlocked bootloader</string>
+    <string name="req_backup_data">A full backup (installing erases your data)</string>
+    <string name="req_computer_with_usb">A computer and a USB cable</string>
+    <string name="req_stock_firmware_first">A specific official firmware version installed first (see the guide)</string>
+    <string name="btn_install_guide">Install guide for your phone</string>
+    <string name="btn_downloads">Official downloads</string>
+    <string name="btn_device_page">Device page</string>
+
+    <string name="verdict_compatible">Compatible</string>
+    <string name="verdict_probable">Probably compatible</string>
+    <string name="verdict_unverified">Not confirmed</string>
+    <string name="verdict_not_supported">Not supported</string>
+    <string name="verdict_error">Could not check</string>
+
+    <string name="reason_codename_match">Codename matches exactly</string>
+    <string name="reason_alternate">Matched only through an alternate system name. Double-check your exact model</string>
+    <string name="reason_by_model">Your codename differs; the phone was found by its exact model number. Make sure your variant is listed on the device page</string>
+    <string name="reason_model_listed">Your model number is listed by the project</string>
+    <string name="reason_model_not_listed">Your model number is NOT on the project’s list. It may be a different hardware variant</string>
+    <string name="reason_builds">The server returned current builds for this device</string>
+    <string name="reason_in_list">The device is on the project’s official list</string>
+    <string name="reason_wiki_only">Known only from the bundled LineageOS wiki data</string>
+    <string name="reason_doc_page">A documentation page exists, but that does not prove current builds. Read its status</string>
+    <string name="reason_no_builds">No downloadable builds right now (the device may be unmaintained)</string>
+    <string name="reason_outdated">The last official branch is far behind the current one. Expect an old Android version</string>
+    <string name="reason_network">Could not reach the project’s server; this result comes from local data</string>
+    <string name="reason_not_found">The project does not list this device</string>
+
+    <string name="safety_title">Before you flash anything</string>
+    <string name="safety_1">Back up everything: installing a new system erases all data.</string>
+    <string name="safety_2">Charge the phone to at least 80 percent.</string>
+    <string name="safety_3">Use only the official guide and downloads linked here, for your exact model and variant.</string>
+    <string name="safety_4">Verify the SHA-256 of every file before flashing (Verify file tab).</string>
+    <string name="safety_5">Flashing can brick the phone and may void the warranty. Banking and some other apps may stop working on custom systems.</string>
+
+    <!-- Verify -->
+    <string name="verify_title">Verify a downloaded file</string>
+    <string name="verify_desc">Compute the SHA-256 of a firmware file and compare it with the checksum published by the project. Everything happens on your phone.</string>
+    <string name="verify_expected">Expected SHA-256 (paste the hash or a .sha256 line)</string>
+    <string name="verify_pick">Choose file</string>
+    <string name="verify_file">File: %s</string>
+    <string name="verify_computing">Computing…</string>
+    <string name="verify_result">SHA-256 of the file</string>
+    <string name="verify_match">Match. The file is intact.</string>
+    <string name="verify_mismatch">DOES NOT MATCH. Do not flash this file. Download it again from the official source.</string>
+    <string name="verify_bad_expected">That does not look like a SHA-256 (64 hexadecimal characters).</string>
+    <string name="verify_read_error">Could not read the file.</string>
+    <string name="verify_enter_expected">Paste the expected hash above to compare.</string>
+</resources>

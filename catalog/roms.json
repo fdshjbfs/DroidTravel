@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-13",
+  "roms": [
+    {
+      "id": "lineageos",
+      "name": "LineageOS",
+      "homepage": "https://lineageos.org",
+      "license": "Apache-2.0",
+      "description": {
+        "en": "The most widely supported open-source Android distribution. Close to stock Android, regular security updates, official builds for hundreds of devices.",
+        "ru": "Самая распространённая открытая сборка Android. Близка к чистому Android, регулярно получает обновления безопасности, официальные сборки есть для сотен устройств."
+      },
+      "source": {
+        "type": "lineage_api",
+        "apiBase": "https://download.lineageos.org/api/v2"
+      },
+      "links": {
+        "device": "https://wiki.lineageos.org/devices/{codename}/",
+        "install": "https://wiki.lineageos.org/devices/{codename}/install/",
+        "downloads": "https://download.lineageos.org/devices/{codename}/builds"
+      },
+      "requirements": [
+        "unlocked_bootloader",
+        "backup_data",
+        "computer_with_usb",
+        "stock_firmware_first"
+      ]
+    },
+    {
+      "id": "grapheneos",
+      "name": "GrapheneOS",
+      "homepage": "https://grapheneos.org",
+      "description": {
+        "en": "Security- and privacy-focused Android. Officially supports only certain Google Pixel phones. Has a browser-based installer.",
+        "ru": "Android с упором на безопасность и приватность. Официально поддерживает только некоторые телефоны Google Pixel. Есть установщик прямо в браузере."
+      },
+      "source": {
+        "type": "static_list",
+        "verifiedOn": "2026-12-12",
+        "verifiedFrom": "https://grapheneos.org/releases",
+        "devices": [
+          {
+            "codename": "yogi",
+            "name": "Pixel 11 Pro Fold"
+          },
+          {
+            "codename": "kodiak",
+            "name": "Pixel 11 Pro XL"
+          },
+          {
+            "codename": "grizzly",
+            "name": "Pixel 11 Pro"
+          },
+          {
+            "codename": "cubs",
+            "name": "Pixel 11"
+          },
+          {
+            "codename": "stallion",
+            "name": "Pixel 10a"
+          },
+          {
+            "codename": "rango",
+            "name": "Pixel 10 Pro Fold"
+          },
+          {
+            "codename": "mustang",
+            "name": "Pixel 10 Pro XL"
+          },
+          {
+            "codename": "blazer",
+            "name": "Pixel 10 Pro"
+          },
+          {
+            "codename": "frankel",
+            "name": "Pixel 10"
+          },
+          {
+            "codename": "tegu",
+            "name": "Pixel 9a"
+          },
+          {
+            "codename": "comet",
+            "name": "Pixel 9 Pro Fold"
+          },
+          {
+            "codename": "komodo",
+            "name": "Pixel 9 Pro XL"
+          },
+          {
+            "codename": "caiman",
+            "name": "Pixel 9 Pro"
+          },
+          {
+            "codename": "tokay",
+            "name": "Pixel 9"
+          },
+          {
+            "codename": "akita",
+            "name": "Pixel 8a"
+          },
+          {
+            "codename": "husky",
+            "name": "Pixel 8 Pro"
+          },
+          {
+            "codename": "shiba",
+            "name": "Pixel 8"
+          },
+          {
+            "codename": "felix",
+            "name": "Pixel Fold"
+          },
+          {
+            "codename": "tangorpro",
+            "name": "Pixel Tablet"
+          },
+          {
+            "codename": "lynx",
+            "name": "Pixel 7a"
+          },
+          {
+            "codename": "cheetah",
+            "name": "Pixel 7 Pro"
+          },
+          {
+            "codename": "panther",
+            "name": "Pixel 7"
+          },
+          {
+            "codename": "bluejay",
+            "name": "Pixel 6a"
+          },
+          {
+            "codename": "raven",
+            "name": "Pixel 6 Pro"
+          },
+          {
+            "codename": "oriole",
+            "name": "Pixel 6"
+          }
+        ]
+      },
+      "links": {
+        "install": "https://grapheneos.org/install/web",
+        "downloads": "https://grapheneos.org/releases"
+      },
+      "requirements": [
+        "unlocked_bootloader",
+        "backup_data",
+        "computer_with_usb"
+      ]
+    },
+    {
+      "id": "eos",
+      "name": "/e/OS",
+      "homepage": "https://e.foundation/e-os/",
+      "description": {
+        "en": "De-Googled Android with a focus on privacy, based on LineageOS. Each supported phone has its own documentation page with install steps.",
+        "ru": "Android без сервисов Google, ориентирован на приватность, основан на LineageOS. У каждого поддерживаемого телефона есть своя страница документации с инструкцией."
+      },
+      "source": {
+        "type": "http_probe",
+        "url": "https://doc.e.foundation/devices/{codename}/"
+      },
+      "links": {
+        "device": "https://doc.e.foundation/devices/{codename}/",
+        "install": "https://doc.e.foundation/devices/{codename}/install"
+      },
+      "requirements": [
+        "unlocked_bootloader",
+        "backup_data",
+        "computer_with_usb"
+      ]
+    }
+  ]
+}

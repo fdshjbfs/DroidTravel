@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "hyperos",
+      "name": "Xiaomi HyperOS",
+      "kind": "oem_skin",
+      "detectProp": "ro.mi.os.version.name"
+    },
+    {
+      "id": "miui",
+      "name": "Xiaomi MIUI",
+      "kind": "oem_skin",
+      "detectProp": "ro.miui.ui.version.name"
+    },
+    {
+      "id": "oneui",
+      "name": "Samsung One UI",
+      "kind": "oem_skin",
+      "detectProp": "ro.build.version.oneui",
+      "versionFormat": "int_major_minor_patch"
+    },
+    {
+      "id": "realmeui",
+      "name": "realme UI",
+      "kind": "oem_skin",
+      "detectProp": "ro.build.version.realmeui"
+    },
+    {
+      "id": "oplus",
+      "name": "ColorOS / OxygenOS (OPLUS)",
+      "kind": "oem_skin",
+      "detectProp": "ro.build.version.oplusrom"
+    },
+    {
+      "id": "vivo",
+      "name": "vivo Funtouch OS / OriginOS",
+      "kind": "oem_skin",
+      "detectProp": "ro.vivo.os.version"
+    },
+    {
+      "id": "harmony",
+      "name": "Huawei HarmonyOS",
+      "kind": "oem_skin",
+      "detectProp": "hw_sc.build.platform.version"
+    },
+    {
+      "id": "emui",
+      "name": "Huawei EMUI",
+      "kind": "oem_skin",
+      "detectProp": "ro.build.version.emui"
+    },
+    {
+      "id": "lineage",
+      "name": "LineageOS",
+      "kind": "custom_rom",
+      "detectProp": "ro.lineage.version"
+    },
+    {
+      "id": "crdroid",
+      "name": "crDroid",
+      "kind": "custom_rom",
+      "detectProp": "ro.crdroid.version"
+    },
+    {
+      "id": "pixelexperience",
+      "name": "PixelExperience",
+      "kind": "custom_rom",
+      "detectProp": "ro.pixelexperience.version"
+    },
+    {
+      "id": "evolutionx",
+      "name": "Evolution X",
+      "kind": "custom_rom",
+      "detectProp": "ro.evolution.version"
+    }
+  ]
+}

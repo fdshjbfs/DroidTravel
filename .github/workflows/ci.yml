@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Dr.Red
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Core tests, catalog and resources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      # Validates catalog/*.json (strict: unknown keys fail) and runs the compatibility-logic tests.
+      - name: Core tests
+        run: ./gradlew :core:test
+      - name: Android resources (strings, placeholders, XML)
+        run: python3 tools/check_resources.py
+
+  apk:
+    name: Release APK
+    needs: test
+    # Only on manual runs and version tags, so ordinary pull requests stay fast.
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Use your own key when the repository has these secrets (Settings -> Secrets -> Actions):
+      #   RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
+      # Otherwise a throw-away key is generated: fine for sideloading a test build, but updates
+      # signed with a different key cannot be installed over it.
+      - name: Prepare signing key
+        env:
+          KS_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/release.jks"
+          if [ -n "${KS_B64:-}" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+          else
+            echo "::warning::No release key secrets set - signing with a throw-away key."
+            KS_PASS="$(openssl rand -hex 16)"; KEY_PASS="$KS_PASS"; KS_ALIAS="droidtravel"
+            keytool -genkeypair -keystore "$KS" -storepass "$KS_PASS" -keypass "$KEY_PASS" \
+              -alias "$KS_ALIAS" -keyalg RSA -keysize 4096 -validity 10000 \
+              -dname "CN=DroidTravel test build, O=Dr.Red"
+          fi
+          {
+            echo "DT_KEYSTORE_FILE=$KS"
+            echo "DT_KEYSTORE_PASSWORD=$KS_PASS"
+            echo "DT_KEY_ALIAS=$KS_ALIAS"
+            echo "DT_KEY_PASSWORD=$KEY_PASS"
+          } >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease
+
+      - name: Show APK checksum
+        run: sha256sum app/build/outputs/apk/release/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DroidTravel-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
